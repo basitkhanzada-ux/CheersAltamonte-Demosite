@@ -1,0 +1,477 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Cheers Altamonte - Bar & grill in Altamonte Springs, FL. Famous for our lemon pepper wings, hearty burgers, fully stocked bar, and beautiful lakeview patio.">
+    <title>Cheers Altamonte | Bar & Grill | Altamonte Springs, FL</title>
+    
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        brandColor: '#F97316', /* Burnt Orange */
+                        brandHover: '#C2410C', /* Darker Orange */
+                        gold: '#FBBF24',      /* Amber Gold */
+                        darkBg: '#09090B',    /* Deep Charcoal Zinc */
+                        darkPanel: '#18181B', /* Slightly lighter panel */
+                        textMuted: '#A1A1AA'
+                    },
+                    fontFamily: {
+                        heading: ['"Montserrat"', 'sans-serif'],
+                        body: ['"Nunito Sans"', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;800&family=Nunito+Sans:wght@300;400;600;700&display=swap');
+        
+        html { scroll-behavior: smooth; background-color: #09090B; color: #f5f5f5; }
+        
+        * {
+            transition-property: color, background-color, border-color, transform, opacity;
+            transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+            transition-duration: 300ms;
+        }
+        .hero-bg {
+            background-image: linear-gradient(rgba(9, 9, 11, 0.8), rgba(9, 9, 11, 0.9)), url('https://images.unsplash.com/photo-1514933651103-005eec06c04b?auto=format&fit=crop&w=1950&q=80');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+        }
+        .about-bg {
+            background-image: linear-gradient(rgba(9, 9, 11, 0.85), rgba(9, 9, 11, 0.95)), url('https://images.unsplash.com/photo-1572116469696-31de0f17cb6d?auto=format&fit=crop&w=1950&q=80');
+            background-size: cover;
+            background-position: center;
+        }
+        @media (max-width: 1024px) {
+            .hero-bg, .about-bg { background-attachment: scroll; }
+        }
+        .nav-link { position: relative; }
+        .nav-link:after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: -4px;
+            left: 0;
+            background-color: #F97316;
+            transition: width 0.3s ease;
+        }
+        .nav-link:hover:after { width: 100%; }
+        .premium-card {
+            border: 1px solid rgba(255, 255, 255, 0.08);
+        }
+        .premium-card:hover {
+            transform: translateY(-8px);
+            border-color: rgba(249, 115, 22, 0.4);
+            box-shadow: 0 20px 40px -15px rgba(249, 115, 22, 0.25);
+        }
+        .review-card {
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .review-card:hover {
+            transform: scale(1.03) translateY(-4px);
+            box-shadow: 0 15px 30px -10px rgba(249, 115, 22, 0.3);
+        }
+        .animate-on-scroll {
+            opacity: 0;
+            transform: translateY(40px);
+        }
+        .is-visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        .price-gold { color: #FBBF24; }
+    </style>
+</head>
+<body class="font-body antialiased selection:bg-brandColor selection:text-white">
+    <!-- NAVBAR -->
+    <nav class="bg-darkBg/95 border-b border-white/10 backdrop-blur-md sticky top-0 z-50">
+        <div class="max-w-7xl mx-auto px-6 py-5 flex items-center justify-between">
+            
+            <!-- Logo Area -->
+            <a href="#home" class="flex-shrink-0 flex items-center gap-x-3">
+                <span class="font-heading text-3xl font-extrabold text-white tracking-widest uppercase">CHEERS <span class="text-brandColor">ALTAMONTE</span></span>
+            </a>
+            
+            <!-- Menu Links (Given more space via flex-1 and justify-center) -->
+            <div class="hidden lg:flex flex-1 justify-center items-center gap-x-10 text-sm font-bold tracking-[0.2em] px-8">
+                <a href="#home" class="nav-link text-white hover:text-brandColor">HOME</a>
+                <a href="#about" class="nav-link text-white hover:text-brandColor">EXPERIENCE</a>
+                <a href="#menu" class="nav-link text-white hover:text-brandColor">MENU</a>
+                <a href="#vibe" class="nav-link text-white hover:text-brandColor">THE VIBE</a>
+                <a href="#signature" class="nav-link text-white hover:text-brandColor">SIGNATURE</a>
+                <a href="#gallery" class="nav-link text-white hover:text-brandColor">GALLERY</a>
+            </div>
+            
+            <!-- Action Button Area (Combined into one direct call button) -->
+            <div class="flex-shrink-0 flex items-center gap-x-4">
+                <a href="tel:4077741022" class="hidden md:flex px-8 py-3 bg-brandColor hover:bg-brandHover text-white text-sm font-bold tracking-widest rounded-sm items-center gap-x-2 transition-colors">
+                    <i class="fa-solid fa-phone"></i> ORDER NOW
+                </a>
+                <button onclick="toggleMobileMenu()" class="lg:hidden text-3xl text-white">
+                    <i class="fa-solid fa-bars" id="hamburger-icon"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- Mobile Menu -->
+        <div id="mobile-menu" class="hidden lg:hidden bg-darkPanel border-t border-white/10 px-6 py-6">
+            <div class="flex flex-col gap-y-5 text-center text-lg font-bold tracking-widest">
+                <a href="#home" onclick="toggleMobileMenu()" class="py-2 text-white">HOME</a>
+                <a href="#about" onclick="toggleMobileMenu()" class="py-2 text-white">EXPERIENCE</a>
+                <a href="#menu" onclick="toggleMobileMenu()" class="py-2 text-white">MENU</a>
+                <a href="#vibe" onclick="toggleMobileMenu()" class="py-2 text-white">THE VIBE</a>
+                <a href="#signature" onclick="toggleMobileMenu()" class="py-2 text-white">SIGNATURE WINGS</a>
+                <a href="#gallery" onclick="toggleMobileMenu()" class="py-2 text-white">GALLERY</a>
+                <a href="#contact" onclick="toggleMobileMenu()" class="py-2 text-white">CONTACT</a>
+                <a href="tel:4077741022" onclick="toggleMobileMenu()" 
+                   class="mt-6 w-full py-4 bg-brandColor text-white rounded-sm font-bold flex items-center justify-center gap-x-2">
+                    <i class="fa-solid fa-phone"></i> ORDER NOW
+                </a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- HERO -->
+    <header id="home" class="hero-bg min-h-[100dvh] flex flex-col text-white relative">
+        <div class="flex-grow flex items-center justify-center px-6 w-full z-10 pt-20 pb-12">
+            <div class="max-w-4xl mx-auto text-center">
+                <div class="inline-flex items-center gap-x-3 border border-white/30 bg-black/50 backdrop-blur-md px-6 py-3 rounded-full text-xs font-bold tracking-[0.2em] mb-8">
+                    <div class="w-2 h-2 bg-brandColor rounded-full animate-pulse"></div>
+                    ALTAMONTE SPRINGS LOCAL STAPLE
+                </div>
+                <h1 class="font-heading text-6xl md:text-8xl font-black leading-none tracking-tight mb-6 uppercase">
+                    A CLASSIC<br>BAR & GRILL
+                </h1>
+                <p class="text-xl md:text-3xl font-semibold text-gold mb-8 tracking-wide">Wings • Burgers • Cocktails • Lake Views</p>
+                <p class="max-w-xl mx-auto text-lg text-textMuted mb-12">
+                    A cherished establishment with a fully stocked bar, serene pond views, karaoke nights, and the best lemon pepper wings in Seminole County.
+                </p>
+                <div class="flex flex-wrap justify-center gap-5">
+                    <a href="#menu" 
+                       class="px-10 py-5 bg-brandColor hover:bg-white hover:text-black text-white font-bold tracking-widest text-base rounded-sm flex items-center gap-x-3 transition-colors">
+                        VIEW MENU
+                    </a>
+                    <!-- Direct call button -->
+                    <a href="tel:4077741022" 
+                       class="px-10 py-5 border-2 border-white/70 hover:border-white hover:bg-white hover:text-brandColor text-white font-bold tracking-widest text-base rounded-sm flex items-center gap-x-3 transition-colors">
+                        ORDER NOW
+                    </a>
+                </div>
+            </div>
+        </div>
+        
+        <div class="w-full flex justify-center pb-10 mt-auto z-10">
+            <a href="#about" class="flex flex-col items-center text-white/60 text-xs font-bold tracking-widest hover:text-white">
+                SCROLL DOWN
+                <i class="fa-solid fa-chevron-down mt-2 animate-bounce text-xl"></i>
+            </a>
+        </div>
+    </header>
+
+    <!-- EXPERIENCE / ABOUT with Reviews -->
+    <section id="about" class="py-24 about-bg relative">
+        <div class="max-w-7xl mx-auto px-6 relative z-10">
+            <div class="grid md:grid-cols-2 gap-16 items-center">
+                <div class="relative">
+                    <img src="https://images.unsplash.com/photo-1544148103-0773bf10d330?auto=format&fit=crop&w=800&q=80" 
+                         alt="Cheers Altamonte exterior pond" 
+                         class="rounded-sm shadow-2xl w-full object-cover border border-white/10">
+                    <div class="absolute -bottom-8 -right-8 bg-darkPanel border border-white/20 p-6 rounded-2xl shadow-2xl max-w-[260px]">
+                        <p class="text-gold text-sm font-bold tracking-wider uppercase">A Local Favorite</p>
+                        <p class="text-white mt-2 text-sm">"Great food and family vibe where everyone seems to know each other's name." — Kristen Z.</p>
+                    </div>
+                </div>
+                <div>
+                    <span class="uppercase text-brandColor tracking-[0.2em] text-xs font-bold">THE ALTAMONTE EXPERIENCE</span>
+                    <h2 class="font-heading text-4xl md:text-5xl font-bold text-white mt-6 leading-tight uppercase">Your Neighborhood<br>Bar & Grill</h2>
+                    <div class="mt-10 text-textMuted leading-relaxed space-y-6">
+                        <p>Cheers Altamonte stands as a cherished establishment within the vibrant community, offering a welcoming atmosphere perfect for family gatherings, friendly meet-ups, or a casual night out.</p>
+                        <p>We are renowned for our expansive outdoor balcony that overlooks a picturesque pond, providing diners with serene views while enjoying delicious meals and refreshing beverages from our fully stocked bar.</p>
+                    </div>
+
+                    <!-- Reviews Slider -->
+                    <div class="mt-16">
+                        <h3 class="text-white text-xl font-bold mb-6 flex items-center gap-x-3 uppercase tracking-wider">
+                            <i class="fa-solid fa-star text-gold"></i> 
+                            What Our Guests Say
+                        </h3>
+                        <div id="reviews-slider" class="overflow-hidden">
+                            <div class="flex gap-6 transition-transform duration-700" id="reviews-track">
+                                <div class="review-card min-w-[320px] bg-darkPanel p-6 rounded-2xl border border-white/10">
+                                    <div class="flex gap-x-1 text-gold mb-3 text-sm">★★★★★</div>
+                                    <p class="text-white text-sm leading-relaxed">"Went on a Saturday early evening. Great bar, the bar food is unreal. The bartenders are better than awesome. Loved the karaoke, would absolutely visit again!"</p>
+                                    <p class="text-xs text-textMuted mt-6 font-bold uppercase tracking-wider">— John Mc</p>
+                                </div>
+                                <div class="review-card min-w-[320px] bg-darkPanel p-6 rounded-2xl border border-white/10">
+                                    <div class="flex gap-x-1 text-gold mb-3 text-sm">★★★★★</div>
+                                    <p class="text-white text-sm leading-relaxed">"This quaint little Altamonte Springs staple has been around since I was a kid in the 90s. I recommend sitting on the back porch. Quiet tables overlooking a large pond."</p>
+                                    <p class="text-xs text-textMuted mt-6 font-bold uppercase tracking-wider">— Zachary W. Wahlen</p>
+                                </div>
+                                <div class="review-card min-w-[320px] bg-darkPanel p-6 rounded-2xl border border-white/10">
+                                    <div class="flex gap-x-1 text-gold mb-3 text-sm">★★★★★</div>
+                                    <p class="text-white text-sm leading-relaxed">"The atmosphere was welcoming from the start. Our bartender Marisa was great! The shot specials were super affordable, we ordered a round of Tequila Mockingbirds!"</p>
+                                    <p class="text-xs text-textMuted mt-6 font-bold uppercase tracking-wider">— Alesia McCluskey</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="flex justify-center gap-4 mt-8">
+                            <button onclick="prevReview()" class="w-10 h-10 flex items-center justify-center border border-white/30 rounded-full hover:border-brandColor transition-colors">
+                                ←
+                            </button>
+                            <button onclick="nextReview()" class="w-10 h-10 flex items-center justify-center border border-white/30 rounded-full hover:border-brandColor transition-colors">
+                                →
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- MENU HIGHLIGHTS -->
+    <section id="menu" class="py-24 bg-[#0F0F13]">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="text-center mb-16">
+                <span class="uppercase text-brandColor text-xs font-bold tracking-widest">UNFORGETTABLE OFFERINGS</span>
+                <h2 class="font-heading text-4xl md:text-5xl font-bold text-white mt-4 uppercase">Menu Highlights</h2>
+            </div>
+            <div class="grid md:grid-cols-2 gap-10 max-w-5xl mx-auto">
+                <div class="premium-card bg-darkPanel rounded-2xl p-10 relative">
+                    <div class="absolute top-8 right-8 bg-brandColor text-white text-xs px-5 py-1 rounded-2xl font-bold tracking-wider">BEST SELLER</div>
+                    <h3 class="font-heading text-3xl font-bold text-white mb-2 uppercase">Signature Bar Bites</h3>
+                    <p class="text-brandColor uppercase text-sm font-bold tracking-widest mb-10">Fresh & Hearty</p>
+                    <div class="space-y-8">
+                        <div class="flex justify-between items-end border-b border-white/10 pb-6">
+                            <div>
+                                <span class="text-xl font-bold text-white block">Lemon Pepper Wings</span>
+                                <span class="text-sm text-textMuted mt-1 block">Voted best in Seminole County</span>
+                            </div>
+                            <span class="text-2xl font-bold price-gold">Market</span>
+                        </div>
+                        <div class="flex justify-between items-end border-b border-white/10 pb-6">
+                            <div>
+                                <span class="text-xl font-bold text-white block">Hearty Cheeseburgers</span>
+                                <span class="text-sm text-textMuted mt-1 block">Juicy, crafted for maximum satisfaction</span>
+                            </div>
+                            <span class="text-2xl font-bold price-gold">Popular</span>
+                        </div>
+                        <div class="flex justify-between items-end">
+                            <div>
+                                <span class="text-xl font-bold text-white block">Classic Bar Snacks</span>
+                                <span class="text-sm text-textMuted mt-1 block">Great food and reasonably priced</span>
+                            </div>
+                            <span class="text-2xl font-bold price-gold">Value</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="premium-card bg-darkPanel rounded-2xl p-10">
+                    <h3 class="font-heading text-3xl font-bold text-white mb-2 uppercase">From the Bar</h3>
+                    <p class="text-brandColor uppercase text-sm font-bold tracking-widest mb-10">Fully Stocked</p>
+                    <div class="space-y-8">
+                        <div class="flex justify-between items-end border-b border-white/10 pb-6">
+                            <div>
+                                <span class="text-xl font-bold text-white block">Tequila Mockingbird</span>
+                                <span class="text-sm text-textMuted mt-1 block">Silver Tequila, Pineapple, Lime, Agave Ginger</span>
+                            </div>
+                            <span class="text-2xl font-bold price-gold">Special</span>
+                        </div>
+                        <div class="flex justify-between items-end border-b border-white/10 pb-6">
+                            <div>
+                                <span class="text-xl font-bold text-white block">Draft Beers</span>
+                                <span class="text-sm text-textMuted mt-1 block">Rotating taps & great specials</span>
+                            </div>
+                            <span class="text-2xl font-bold price-gold">On Tap</span>
+                        </div>
+                        <div class="flex justify-between items-end">
+                            <div>
+                                <span class="text-xl font-bold text-white block">Mixologist Cocktails</span>
+                                <span class="text-sm text-textMuted mt-1 block">Attentive bartenders mixing up your favorites</span>
+                            </div>
+                            <span class="text-2xl font-bold price-gold">Priced Right</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ATMOSPHERE -->
+    <section id="vibe" class="py-24 bg-darkBg">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="text-center mb-16">
+                <h2 class="font-heading text-4xl md:text-5xl font-bold text-white uppercase">The Atmosphere</h2>
+            </div>
+            <div class="grid md:grid-cols-3 gap-8">
+                <div class="premium-card bg-darkPanel p-10 text-center rounded-2xl">
+                    <i class="fa-solid fa-water text-5xl text-brandColor mb-6"></i>
+                    <h3 class="font-heading text-2xl font-bold text-white uppercase">Lakeside Patio</h3>
+                    <p class="mt-6 text-textMuted">Expansive outdoor balcony seating overlooking a picturesque pond for serene views.</p>
+                </div>
+                <div class="premium-card bg-darkPanel p-10 text-center rounded-2xl">
+                    <i class="fa-solid fa-microphone-lines text-5xl text-gold mb-6"></i>
+                    <h3 class="font-heading text-2xl font-bold text-white uppercase">Karaoke Nights</h3>
+                    <p class="mt-6 text-textMuted">Join us for legendary karaoke evenings where the whole bar gets involved in the fun.</p>
+                </div>
+                <div class="premium-card bg-darkPanel p-10 text-center rounded-2xl">
+                    <i class="fa-solid fa-bowling-ball text-5xl text-brandColor mb-6"></i>
+                    <h3 class="font-heading text-2xl font-bold text-white uppercase">Billiards & Darts</h3>
+                    <p class="mt-6 text-textMuted">Pool tables, game machines, and darts foster connection and endless entertainment.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SIGNATURE DISH -->
+    <section id="signature" class="py-24 bg-darkBg border-y border-brandColor/20">
+        <div class="max-w-6xl mx-auto px-6 grid md:grid-cols-2 gap-16 items-center">
+            <div>
+                <span class="text-brandColor uppercase font-bold tracking-widest text-sm">LOCALLY FAMOUS</span>
+                <h2 class="font-heading text-5xl md:text-6xl font-black text-white leading-none mt-4 uppercase">Lemon Pepper Wings</h2>
+                <p class="mt-8 text-xl text-textMuted">Our famed lemon pepper chicken wings are often regarded as some of the absolute best in Seminole County. Crispy, zesty, and cooked to perfection.</p>
+                <!-- Direct call button -->
+                <a href="tel:4077741022" 
+                   class="inline-block mt-10 px-10 py-5 bg-white text-brandColor font-bold tracking-widest hover:bg-gold hover:text-black rounded-sm transition-colors uppercase">
+                    Order Wings Now
+                </a>
+            </div>
+            <img src="https://images.unsplash.com/photo-1527477396000-e27163b481c2?auto=format&fit=crop&w=800&q=80" 
+                 alt="Crispy Lemon Pepper Chicken Wings" 
+                 class="rounded-2xl shadow-2xl border border-white/10">
+        </div>
+    </section>
+
+    <!-- GALLERY -->
+    <section id="gallery" class="py-24 bg-[#0F0F13]">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="text-center mb-16">
+                <span class="uppercase text-brandColor tracking-widest text-xs font-bold">A TASTE OF CHEERS</span>
+                <h2 class="font-heading text-4xl md:text-5xl font-bold text-white mt-4 uppercase">Gallery</h2>
+            </div>
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+                <img src="https://images.unsplash.com/photo-1586999768265-24af89630739?auto=format&fit=crop&w=600&q=80" alt="Cheeseburgers" class="aspect-square object-cover rounded-2xl hover:scale-105 transition-transform">
+                <img src="https://images.unsplash.com/photo-1514933651103-005eec06c04b?auto=format&fit=crop&w=600&q=80" alt="Cocktails at the bar" class="aspect-square object-cover rounded-2xl hover:scale-105 transition-transform">
+                
+                <!-- Fix: Replaced broken 3rd image with a high quality image of a cold draft beer glass -->
+                <img src="https://images.unsplash.com/photo-1538481199005-df8528c005f0?auto=format&fit=crop&w=600&q=80" alt="Cold Draft Beer" class="aspect-square object-cover rounded-2xl hover:scale-105 transition-transform">
+                
+                <img src="https://images.unsplash.com/photo-1560684352-8497838a2229?auto=format&fit=crop&w=600&q=80" alt="Chicken Wings" class="aspect-square object-cover rounded-2xl hover:scale-105 transition-transform">
+            </div>
+        </div>
+    </section>
+
+    <!-- CONTACT / MAP -->
+    <section id="contact" class="py-24 bg-darkPanel">
+        <div class="max-w-7xl mx-auto px-6 grid md:grid-cols-2 gap-16">
+            <div>
+                <h2 class="font-heading text-4xl md:text-5xl font-bold text-white uppercase">Visit Us</h2>
+                <div class="mt-12 space-y-10">
+                    <div class="flex gap-6">
+                        <i class="fa-solid fa-location-dot text-4xl text-brandColor mt-1"></i>
+                        <div>
+                            <p class="text-2xl font-bold text-white">580 Cape Cod Ln #6</p>
+                            <p class="text-textMuted mt-1">Altamonte Springs, FL 32714</p>
+                            <a href="https://maps.google.com/?q=580+Cape+Cod+Ln+%236,+Altamonte+Springs,+FL+32714" target="_blank" class="text-gold inline-block mt-4 text-sm font-bold tracking-wider uppercase">GET DIRECTIONS →</a>
+                        </div>
+                    </div>
+                    <div class="flex gap-6">
+                        <i class="fa-solid fa-phone text-4xl text-brandColor mt-1"></i>
+                        <div>
+                            <a href="tel:4077741022" class="text-3xl font-bold text-white hover:text-brandColor transition-colors">(407) 774-1022</a>
+                            <p class="text-textMuted mt-2">Call us for reservations or takeout orders</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="mt-16">
+                    <h4 class="uppercase text-xs tracking-widest text-brandColor font-bold mb-6">Hours of Operation</h4>
+                    <div class="grid grid-cols-2 gap-y-4 text-sm font-bold text-white">
+                        <div>Monday - Sunday</div><div class="text-gold">10:00 AM – 2:00 AM</div>
+                    </div>
+                    <p class="text-textMuted mt-4">Open late every day! Ground-level accessibility and ample parking available.</p>
+                </div>
+            </div>
+
+            <div class="rounded-2xl overflow-hidden border border-white/10 h-[500px]">
+                <iframe src="https://maps.google.com/maps?q=580%20Cape%20Cod%20Ln%20%236,%20Altamonte%20Springs,%20FL%2032714&t=&z=13&ie=UTF8&iwloc=&output=embed" 
+                        width="100%" height="100%" style="border:0;" allowfullscreen="" loading="lazy"></iframe>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="bg-darkBg py-16 border-t border-white/10">
+        <div class="max-w-7xl mx-auto px-6 text-center md:text-left">
+            <div class="flex flex-col md:flex-row justify-between items-center gap-y-8">
+                <div>
+                    <span class="font-heading text-3xl font-extrabold tracking-widest uppercase text-white">CHEERS <span class="text-brandColor">ALTAMONTE</span></span>
+                    <p class="text-textMuted text-sm mt-4">Your favorite Altamonte Springs bar & grill with unforgettable wings and lake views.</p>
+                </div>
+                <div class="text-sm font-bold text-textMuted uppercase tracking-wider leading-relaxed">
+                    © 2026 Cheers Altamonte<br>
+                    580 Cape Cod Ln #6, Altamonte Springs, FL 32714<br>
+                    (407) 774-1022
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        let currentReview = 0;
+        const reviewTrack = document.getElementById('reviews-track');
+        const totalReviews = 3;
+
+        function updateReviewSlider() {
+            reviewTrack.style.transform = `translateX(-${currentReview * 336}px)`;
+        }
+
+        function nextReview() {
+            currentReview = (currentReview + 1) % totalReviews;
+            updateReviewSlider();
+        }
+
+        function prevReview() {
+            currentReview = (currentReview - 1 + totalReviews) % totalReviews;
+            updateReviewSlider();
+        }
+
+        function toggleMobileMenu() {
+            const menu = document.getElementById('mobile-menu');
+            const icon = document.getElementById('hamburger-icon');
+            if (menu.classList.contains('hidden')) {
+                menu.classList.remove('hidden');
+                icon.classList.replace('fa-bars', 'fa-xmark');
+            } else {
+                menu.classList.add('hidden');
+                icon.classList.replace('fa-xmark', 'fa-bars');
+            }
+        }
+
+        // Auto slide reviews
+        setInterval(() => {
+            nextReview();
+        }, 5000);
+
+        document.addEventListener("DOMContentLoaded", () => {
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('is-visible');
+                    }
+                });
+            }, { threshold: 0.15 });
+
+            document.querySelectorAll('.animate-on-scroll').forEach(el => observer.observe(el));
+        });
+    </script>
+</body>
+</html>
